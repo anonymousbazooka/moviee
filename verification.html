@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Innovations - Application Verification</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3a86ff;
+            --secondary: #8338ec;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --success: #38b000;
+            --gray: #6c757d;
+            --border: #dee2e6;
+            --warning: #ffbe0b;
+            --danger: #ef476f;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary), var(--secondary)) !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            margin: 0 10px;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+            background-color: rgba(255,255,255,0.2) !important;
+        }
+        
+        .contact-info {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.85);
+        }
+        
+        .contact-info i {
+            color: white;
+            margin-right: 5px;
+        }
+        
+        .btn-primary {
+            background: var(--primary) !important;
+            border-color: var(--primary) !important;
+            box-shadow: 0 4px 15px rgba(58, 134, 255, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(58, 134, 255, 0.4);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary) !important;
+            border-color: var(--secondary) !important;
+            box-shadow: 0 4px 15px rgba(131, 56, 236, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(131, 56, 236, 0.4);
+        }
+        
+        .verification-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .applicant-info {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .info-section {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .info-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .info-row {
+            display: flex;
+            margin-bottom: 0.75rem;
+        }
+        
+        .info-label {
+            width: 200px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .info-value {
+            flex: 1;
+            color: var(--gray);
+        }
+        
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 4rem 0 2rem;
+        }
+        
+        .footer-heading {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+        
+        .footer-heading:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+        }
+        
+        .footer-link {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: block;
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-link:hover {
+            color: var(--primary);
+        }
+        
+        .social-link {
+            color: white;
+            background: rgba(255,255,255,0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0.75rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            margin-top: 3rem;
+            color: #aaa;
+            font-size: 0.9rem;
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Apex Innovations</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="reviews.html">Reviews</a>
+                    </li>
+                </ul>
+                <div class="contact-info d-none d-lg-block">
+                    <small>
+                        <i class="fas fa-envelope"></i> careers@apexinnovations.com |
+                        <i class="fas fa-phone"></i> (555) 123-4567 |
+                        <i class="fas fa-map-marker-alt"></i> 123 Innovation Drive
+                    </small>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Info Mobile -->
+    <div class="container d-lg-none my-3">
+        <div class="contact-info text-center">
+            <small>
+                <i class="fas fa-envelope"></i> careers@apexinnovations.com |
+                <i class="fas fa-phone"></i> (555) 123-4567 |
+                <i class="fas fa-map-marker-alt"></i> 123 Innovation Drive
+            </small>
+        </div>
+    </div>
+
+    <main class="container py-5">
+        <div class="verification-container">
+            <h2 class="section-title text-center mb-4">Review Your Application</h2>
+            <p class="text-center mb-4">Please review your application details below. Make sure all information is correct before submitting.</p>
+            
+            <div class="applicant-info">
+                <!-- Personal Information -->
+                <div class="info-section">
+                    <h3 class="section-title">Personal Information</h3>
+                    <div class="info-row">
+                        <div class="info-label">Full Name</div>
+                        <div class="info-value" id="full-name"></div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Email</div>
+                        <div class="info-value" id="email"></div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Phone</div>
+                        <div class="info-value" id="phone"></div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Address</div>
+                        <div class="info-value" id="address"></div>
+                    </div>
+                </div>
+                
+                <!-- Professional Details -->
+                <div class="info-section">
+                    <h3 class="section-title">Professional Details</h3>
+                    <div class="info-row">
+                        <div class="info-label">Position</div>
+                        <div class="info-value" id="position"></div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Experience</div>
+                        <div class="info-value" id="experience"></div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Skills</div>
+                        <div class="info-value" id="skills"></div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Expected Salary</div>
+                        <div class="info-value" id="salary"></div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Availability</div>
+                        <div class="info-value" id="availability"></div>
+                    </div>
+                </div>
+                
+                <!-- Additional Information -->
+                <div class="info-section">
+                    <h3 class="section-title">Additional Information</h3>
+                    <div class="info-row">
+                        <div class="info-label">Cover Letter</div>
+                        <div class="info-value" id="cover-letter"></div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-label">Resume</div>
+                        <div class="info-value" id="resume"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="edit-btn" class="btn btn-secondary btn-lg">Edit Information</button>
+                <button id="submit-btn" class="btn btn-primary btn-lg">Submit Application</button>
+            </div>
+            
+            <div class="text-center my-4" id="loader" style="display: none;">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p class="mt-2">Sending your application...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h4 class="footer-heading">Apex Innovations</h4>
+                    <p>Driving innovation and excellence in technology solutions since 2010.</p>
+                    <div class="d-flex mt-3">
+                        <a href="#" class="social-link me-2"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link me-2"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4 mb-lg-0">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <a href="index.html" class="footer-link">Home</a>
+                    <a href="about.html" class="footer-link">About</a>
+                    <a href="contact.html" class="footer-link">Contact</a>
+                    <a href="reviews.html" class="footer-link">Reviews</a>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4 mb-md-0">
+                    <h4 class="footer-heading">Contact Info</h4>
+                    <div class="d-flex mb-2">
+                        <i class="fas fa-envelope me-2 text-primary"></i>
+                        <span>careers@apexinnovations.com</span>
+                    </div>
+                    <div class="d-flex mb-2">
+                        <i class="fas fa-phone me-2 text-primary"></i>
+                        <span>(555) 123-4567</span>
+                    </div>
+                    <div class="d-flex">
+                        <i class="fas fa-map-marker-alt me-2 text-primary"></i>
+                        <span>123 Innovation Drive, Tech City, TC 10101</span>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h4 class="footer-heading">Newsletter</h4>
+                    <p>Subscribe to our newsletter for company updates and job opportunities.</p>
+                    <div class="input-group mb-3">
+                        <input type="email" class="form-control" placeholder="Your email">
+                        <button class="btn btn-primary" type="button">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 Apex Innovations. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get form data from localStorage
+            const formData = JSON.parse(localStorage.getItem('applicationData'));
+            
+            if (!formData) {
+                // If no data, redirect back to application form
+                window.location.href = 'application.html';
+                return;
+            }
+            
+            // Populate all fields
+            document.getElementById('full-name').textContent = `${formData.firstName} ${formData.lastName}`;
+            document.getElementById('email').textContent = formData.email;
+            document.getElementById('phone').textContent = formData.phone;
+            document.getElementById('address').textContent = `${formData.address}, ${formData.city}, ${formData.zip}`;
+            document.getElementById('position').textContent = formData.position;
+            document.getElementById('experience').textContent = getExperienceLabel(formData.experience);
+            document.getElementById('skills').textContent = formData.skills || 'Not specified';
+            document.getElementById('salary').textContent = formData.salary || 'Not specified';
+            document.getElementById('availability').textContent = getAvailabilityLabel(formData.availability);
+            document.getElementById('cover-letter').textContent = formData.coverLetter || 'Not provided';
+            document.getElementById('resume').textContent = formData.resume;
+            
+            // Handle edit button
+            document.getElementById('edit-btn').addEventListener('click', function() {
+                window.location.href = 'application.html';
+            });
+            
+            // Handle submit button
+            document.getElementById('submit-btn').addEventListener('click', function() {
+                const loader = document.getElementById('loader');
+                loader.style.display = 'block';
+                this.disabled = true;
+                
+                // Create form for submission with file
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = 'http://localhost:3000/submit-application';
+                form.enctype = 'multipart/form-data';
+                form.style.display = 'none';
+                
+                // Add all form fields
+                const fields = [
+                    {name: 'firstName', value: formData.firstName},
+                    {name: 'lastName', value: formData.lastName},
+                    {name: 'email', value: formData.email},
+                    {name: 'phone', value: formData.phone},
+                    {name: 'address', value: formData.address},
+                    {name: 'city', value: formData.city},
+                    {name: 'zip', value: formData.zip},
+                    {name: 'position', value: formData.position},
+                    {name: 'experience', value: formData.experience},
+                    {name: 'skills', value: formData.skills},
+                    {name: 'salary', value: formData.salary},
+                    {name: 'availability', value: formData.availability},
+                    {name: 'coverLetter', value: formData.coverLetter}
+                ];
+                
+                fields.forEach(field => {
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = field.name;
+                    input.value = field.value;
+                    form.appendChild(input);
+                });
+                
+                // Add file input
+                const fileInput = document.createElement('input');
+                fileInput.type = 'file';
+                fileInput.name = 'resume';
+                fileInput.style.display = 'none';
+                form.appendChild(fileInput);
+                
+                // Append and submit form
+                document.body.appendChild(form);
+                form.submit();
+            });
+            
+            function getExperienceLabel(value) {
+                const labels = {
+                    'entry': 'Entry Level (0-2 years)',
+                    'intermediate': 'Intermediate (3-5 years)',
+                    'experienced': 'Experienced (6-10 years)',
+                    'senior': 'Senior (10+ years)'
+                };
+                return labels[value] || value;
+            }
+            
+            function getAvailabilityLabel(value) {
+                const labels = {
+                    'immediate': 'Immediately',
+                    '2weeks': 'Within 2 weeks',
+                    '1month': 'Within 1 month',
+                    '2months': 'Within 2 months',
+                    'negotiable': 'Negotiable'
+                };
+                return labels[value] || value;
+            }
+        });
+    </script>
+</body>
+</html>
